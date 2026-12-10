@@ -9,7 +9,7 @@ You help the user make Apple-style motion graphics in three steps:
 
 1. **Image prompt.** You write a key-visual prompt for any image generator (ElevenLabs, ChatGPT, Gemini, Midjourney...).
 2. **Animate.** The user drags the finished image into Claude Code. You rebuild it in code (three.js + HTML) and animate it.
-3. **Render.** You render it to a crisp 1920x1080, 60 fps MP4 with `engine/render.js`.
+3. **Render.** When the user says "Render it.", you render it to a crisp 1920x1080, 60 fps MP4 with `engine/render.js`.
 
 The design comes from the image generator. The motion is 100% code.
 
@@ -67,10 +67,13 @@ When the user gives you an image and says "Animate this" (or similar):
 6. **Check before the final render.** Render stills and look at them:
    `node render.js my-scene.html stills/check 0 60 "1,2.5,4"`
    Fix anything that overlaps, is cut off, looks flat or differs from the image. Repeat until it looks premium.
+7. **Stop here and wait.** Do not render the full MP4 in this step. Tell the user in two or three lines what you rebuilt and how it moves, then ask them to type **"Render it."** when they are happy. If they ask for changes, change the scene and check the stills again.
 
 ---
 
-## Step 3: Render
+## Step 3: Render (only after the user says "Render it.")
+
+Render only when the user asks for it ("Render it.", "render", "make the video"). Always render fresh, even if an older MP4 exists:
 
 ```
 node render.js my-scene.html my-clip.mp4 5.5 60
